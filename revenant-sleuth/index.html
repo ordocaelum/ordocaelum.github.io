@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenant Sleuth: Game Design Document</title>
+<meta name="description" content="Public, spoiler-free design document for Revenant Sleuth, a linear top-down noir detective game by Leland Doss.">
+<meta property="og:title" content="Revenant Sleuth: Game Design Document">
+<meta property="og:description" content="How a linear noir story leaves room for real detective work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="gdd.css">
+</head>
+<body>
+<a class="skip" href="#pitch">Skip to the document</a>
+<header class="cover">
+  <nav aria-label="Site"><a href="../portfolio/#revenant">Leland Doss, portfolio</a><a href="../">Resume</a></nav>
+  <div class="cover-body">
+    <h1>Revenant Sleuth</h1>
+    <p>Game design document. Public version, without story spoilers.</p>
+  </div>
+</header>
+
+<div class="desk">
+<nav class="tabs" aria-label="Sections">
+  <a href="#pitch">Pitch</a><a href="#pillars">Pillars</a><a href="#case">Case file</a><a href="#scenes">Scenes</a><a href="#pulse">The pulse</a><a href="#enemies">Enemies</a><a href="#combat">Combat</a><a href="#look">Look and sound</a><a href="#chapter">Chapter 1</a><a href="#status">Status</a>
+</nav>
+
+<main>
+<section id="pitch" class="sheet">
+  <h2>Pitch</h2>
+  <p class="big">You are Detective Adrian Kane, chasing a drug that steals body heat through a December city that is going quiet.</p>
+  <p>Revenant Sleuth is a linear, top-down noir horror game. You investigate first and shoot second. It is adapted from a novel I have been writing since college, and a story bible and character bible sit behind every scene.</p>
+  <table>
+    <tr><th>Genre</th><td>Noir detective horror</td></tr>
+    <tr><th>View</th><td>Top-down, with filmed scenes</td></tr>
+    <tr><th>Structure</th><td>Linear, in chapters that follow the book</td></tr>
+    <tr><th>Engine</th><td>Unreal Engine 5</td></tr>
+    <tr><th>State</th><td>In development. Chapter 1 is playable from start to finish.</td></tr>
+  </table>
+</section>
+
+<section id="pillars" class="sheet">
+  <h2>Pillars</h2>
+  <p>Every feature has to serve at least one of these. If it breaks one, it gets cut.</p>
+  <dl>
+    <dt>The detective's voice never breaks</dt><dd>Kane narrates in the past tense, dry and hardboiled, before and after the action but never during it. He lived through this. The question is what it cost him.</dd>
+    <dt>Investigate, then act</dt><dd>What Kane learns moves the game forward. Fights are punctuation.</dd>
+    <dt>The wrongness is the horror</dt><dd>Compliance, not gore. People who move in unison. Cold where there shouldn't be cold.</dd>
+    <dt>Nothing spoils the reveal</dt><dd>No item description, enemy name or loading tip may say more than Kane knows at that point. This document follows the same rule.</dd>
+    <dt>Scarcity</dt><dd>Few rounds, few batteries and nothing to grind. The quiet way through is often the right one.</dd>
+  </dl>
+</section>
+
+<section id="case" class="sheet wide">
+  <h2>The case file</h2>
+  <p class="big">The story is linear, so the player can't change where it goes. The case file asks something else: what did you notice, and did you put it together?</p>
+  <ol class="steps">
+    <li><h3>Collect</h3><p>There are seven kinds of card: physical evidence, photos of people, notes from talks, documents, lab results, places on the city map, and recordings. Some arrive in conversation. Others only go to players who look.</p></li>
+    <li><h3>Write it down</h3><p>While somebody talks, one key writes their line in the notebook. The player decides what matters, and nothing marks which lines do.</p></li>
+    <li><h3>Carry</h3><p>Some evidence has to be taken up to Kane's desk before it can go on the board.</p></li>
+    <li><h3>Connect</h3><p>Drag one card to another to run red string between them. Drag a card onto a question to answer it. A question only appears once Kane has a reason to ask it.</p></li>
+    <li><h3>Close</h3><p>At the end of the chapter the board comes up one last time. Nothing is judged before then.</p></li>
+    <li><h3>Hear it</h3><p>Kane says something different for a right answer and a wrong one. A wrong answer never stops the story. A right one is remembered for later chapters.</p></li>
+    <li><h3>Report</h3><p>The case comes back stamped: answers ticked or crossed, threads tied, threads missed.</p></li>
+  </ol>
+  <figure class="shot"><img loading="lazy" src="../portfolio/media/rs-photos.jpg" alt="Five pinned black and white photographs from the in-game case board"><figcaption>Photographs pinned to the board in Chapter 1.</figcaption></figure>
+  <h3>Scoring</h3>
+  <table>
+    <tr><th>Question answered correctly</th><td>100 points</td></tr>
+    <tr><th>String that proves something</th><td>50 points</td></tr>
+    <tr><th>Sensible string that proves nothing</th><td>No effect</td></tr>
+    <tr><th>Link the story hasn't settled yet</th><td>No effect</td></tr>
+  </table>
+  <h3>Why it works this way</h3>
+  <p>If a wrong answer blocked the story, players would guess until it opened. Holding judgment until the end lets them commit to a theory. The reward is hearing Kane agree with you, or hearing him realize he got it wrong.</p>
+</section>
+
+<section id="scenes" class="sheet">
+  <h2>How a scene plays</h2>
+  <p>Every scene is made of three modes, and the player should always know which one they are in.</p>
+  <div class="modes">
+    <figure><svg viewBox="0 0 160 90" role="img" aria-label="Kane small in the frame, seen from normal distance"><rect width="160" height="90"/><circle cx="80" cy="48" r="4"/></svg><figcaption><b>Play</b>The player is in control at normal distance. Narration runs while they walk and never stops them.</figcaption></figure>
+    <figure><svg viewBox="0 0 160 90" role="img" aria-label="Two people larger in the frame, seen close"><rect width="160" height="90"/><circle cx="62" cy="48" r="13"/><circle cx="102" cy="44" r="13"/></svg><figcaption><b>Moment</b>The player sets it off, by talking to someone or examining something. The camera leans in for a few seconds, then hands control back.</figcaption></figure>
+    <figure><svg viewBox="0 0 160 90" role="img" aria-label="A letterboxed film shot"><rect width="160" height="90"/><path d="M0 0h160v14H0zM0 76h160v14H0z" class="bars"/><path d="M96 76c0-26 6-38 18-38s18 12 18 38z"/><circle cx="114" cy="29" r="9"/></svg><figcaption><b>Film</b>The place changes, or Kane can only watch. Shots are composed like cinema, and can be skipped.</figcaption></figure>
+  </div>
+  <p>The camera has three distances and never zooms during a fight.</p>
+</section>
+
+<section id="pulse" class="sheet dark">
+  <h2>The pulse</h2>
+  <p class="big">A low bass tone, about every four seconds. It never speeds up. The contaminated act on it.</p>
+  <div class="row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p>Groups move and attack together on the beat. Quiet ones turn hostile on it. A player who listens can slip past, or strike, in the space between.</p>
+  <p>The tone comes from real speakers in the world. Break one and the area falls out of sync, and everyone in it goes slack for a moment.</p>
+  <p>There is no meter for it on screen. The player should feel it in the sound, a faint pulse in the picture and a slight push of the camera.</p>
+  <h3>Cold</h3>
+  <p>Some places are colder than they should be. The light shifts blue and breath hangs thicker. It is a warning the player learns to read before anyone explains it.</p>
+</section>
+
+<section id="enemies" class="sheet">
+  <h2>The contaminated</h2>
+  <p>The game never calls them zombies, in dialogue, menus or achievements. Working names:</p>
+  <dl>
+    <dt>The Quiet</dt><dd>They drift, stand and sway. Most can be avoided. On the pulse, they can turn.</dd>
+    <dt>Obedient muscle</dt><dd>Still human. They act in pairs and groups, on the same beat.</dd>
+    <dt>Assembled</dt><dd>Wrong angles and stuttering movement. They don't go down the way things should.</dd>
+    <dt>Stitched-mouth</dt><dd>Rare and dangerous. Body shots barely register, and it surges on the pulse.</dd>
+  </dl>
+</section>
+
+<section id="combat" class="sheet">
+  <h2>Combat</h2>
+  <p>Short, hard encounters with long quiet stretches between them.</p>
+  <table>
+    <tr><th>Pistol</th><td>The main weapon all game. Precise, with little ammunition.</td></tr>
+    <tr><th>Knife</th><td>Quiet and close. Costs stamina.</td></tr>
+    <tr><th>Flashlight</th><td>Dark interiors are the default, and the battery runs down.</td></tr>
+  </table>
+  <h3>What I'm cutting</h3>
+  <p>Experience points, levels, a dozen secondary stats, character select, and the louder weapons. One detective with one story doesn't need them. Kane grows through what he learns.</p>
+</section>
+
+<section id="look" class="sheet">
+  <h2>Look and sound</h2>
+  <p>The models are low-poly, so light and color carry the mood. Each space gets one key light, one fill and one visible lamp.</p>
+  <ul class="swatches">
+    <li style="--c:#5b1f63">Club<span>Purple and red</span></li><li style="--c:#b8732a">Jazz bar<span>Amber</span></li><li style="--c:#a89a3c">Motel<span>Sickly yellow</span></li><li style="--c:#cfd8d6">Morgue<span>Clinical white</span></li><li style="--c:#c8742f">Docks<span>Sodium orange</span></li>
+  </ul>
+  <figure class="shot"><img loading="lazy" src="../portfolio/media/rs-club.jpg" alt="Top-down view of the Velvet Abyss nightclub, lit pink and violet"><figcaption>The Velvet Abyss.</figcaption></figure>
+  <figure class="shot"><img loading="lazy" src="../portfolio/media/rs-title.jpg" alt="Title screen with Detective Kane at a lamp-lit desk"><figcaption>The title screen, with the saved game pinned in the corner.</figcaption></figure>
+  <p>The score starts as noir jazz and gives way to an electronic drone. Scares are set up with silence.</p>
+  <p>Menus are dark and nearly colorless. Anything that belongs to the case is stained paper, cork and old photographs, and red pencil marks what is selected.</p>
+</section>
+
+<section id="chapter" class="sheet">
+  <h2>Chapter 1: Crimson Veil</h2>
+  <p>Built from start to finish. It teaches the whole loop with almost no fighting.</p>
+  <ol class="route">
+    <li><h3>The station</h3><p>A briefing, and a safe place to learn the controls. Look around and there is evidence to find.</p></li>
+    <li><h3>The Velvet Abyss</h3><p>The first real interview, outside the club. What goes in the notebook is up to the player.</p></li>
+    <li><h3>The walk home</h3><p>Kane narrates the city as the player crosses it. No combat, just the sense that something is off.</p></li>
+    <li><h3>Kane's apartment</h3><p>Dark, with only the flashlight.</p></li>
+  </ol>
+</section>
+
+<section id="status" class="sheet">
+  <h2>Status</h2>
+  <p>December 2026.</p>
+  <table class="status">
+    <tr><th>Chapter 1, all four levels</th><td>Built</td></tr>
+    <tr><th>Case file, board and closing report</th><td>Built for Chapter 1</td></tr>
+    <tr><th>Film, play and moment scenes</th><td>Built for Chapter 1</td></tr>
+    <tr><th>Main, pause and options menus</th><td>Built</td></tr>
+    <tr><th>Flashlight and battery</th><td>Built</td></tr>
+    <tr><th>The pulse and the cold</th><td>Designed</td></tr>
+    <tr><th>Enemy types on the beat</th><td>Designed</td></tr>
+    <tr><th>Chapters 2 to 6</th><td>Designed, from the book</td></tr>
+    <tr><th>Later chapters</th><td>Waiting on the book</td></tr>
+  </table>
+</section>
+</main>
+</div>
+<footer><p>Written and designed by Leland Doss.</p><p><a href="../portfolio/#revenant">Back to the portfolio</a></p></footer>
+</body>
+</html>
