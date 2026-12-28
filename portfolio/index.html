@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leland Doss: Game Design Portfolio</title>
+<meta name="description" content="Game systems design and Unreal Engine work by Leland Doss: Backrooms: Betrayal, Vanguard, VoidGate, Revenant Sleuth, real-time simulation and FAB products.">
+<meta property="og:title" content="Leland Doss: Game Design Portfolio">
+<meta property="og:description" content="Loot, economies, investigation and multiplayer, designed and built in Unreal Engine.">
+<meta property="og:image" content="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2270670/0d2e9c4801f65d7757849df6cecb7eb088a6f3d1/ss_0d2e9c4801f65d7757849df6cecb7eb088a6f3d1.1920x1080.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Chakra+Petch:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Courier+Prime:wght@400;700&family=Grenze+Gotisch:wght@400..700&display=swap">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<a class="skip" href="#backrooms">Skip to projects</a>
+<header class="bar"><a href="#top">Leland Doss</a><nav aria-label="Main"><a href="#reel">Reel</a><a class="opt" href="#backrooms">Projects</a><a href="../">Resume</a><a href="#contact">Contact</a></nav></header>
+
+<main id="top">
+<section class="open">
+  <div class="open-head">
+    <h1>Leland Doss</h1>
+    <p>I design game systems and build them, mostly in Unreal Engine: loot, economies, investigation and multiplayer.</p>
+  </div>
+  <div class="doors">
+    <a class="door d-back" href="#backrooms"><img alt="" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2270670/0d2e9c4801f65d7757849df6cecb7eb088a6f3d1/ss_0d2e9c4801f65d7757849df6cecb7eb088a6f3d1.1920x1080.jpg"><span>Backrooms: Betrayal</span></a>
+    <a class="door d-van" href="#vanguard"><img alt="" src="media/vg-battle.jpg"><span>Vanguard</span></a>
+    <a class="door d-void" href="#voidgate"><img alt="" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/971530/ss_b61fa0e1528c2934eb793782e6d1b9f1a55807b1.1920x1080.jpg"><span>VoidGate</span></a>
+    <a class="door d-rev" href="#revenant"><img alt="" src="media/rs-title.jpg"><span>Revenant Sleuth</span></a>
+    <a class="door d-sim" href="#simulation">
+      <svg viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="300" height="500" fill="#06101a"/>
+        <g fill="none" stroke="#5fb4e8"><circle cx="150" cy="220" r="62"/><ellipse cx="150" cy="220" rx="25" ry="62" opacity=".5"/><ellipse cx="150" cy="220" rx="62" ry="22" opacity=".5"/><ellipse cx="150" cy="220" rx="120" ry="42" transform="rotate(-28 150 220)"/><ellipse cx="150" cy="220" rx="140" ry="60" transform="rotate(38 150 220)" opacity=".7"/><ellipse cx="150" cy="220" rx="175" ry="46" transform="rotate(74 150 220)" opacity=".5"/></g>
+      </svg><span>Space simulation</span></a>
+    <a class="door d-fab" href="#fab"><span>FAB tools and assets</span></a>
+  </div>
+</section>
+
+<section class="showreel" id="reel" aria-label="Reel">
+  <video controls preload="none" playsinline poster="media/reel-poster.jpg" src="media/reel.mp4" aria-label="Leland Doss reel, 70 seconds, music and on-screen titles only"></video>
+</section>
+
+<article class="proj" id="backrooms">
+  <div class="threshold"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2270670/0d2e9c4801f65d7757849df6cecb7eb088a6f3d1/ss_0d2e9c4801f65d7757849df6cecb7eb088a6f3d1.1920x1080.jpg" alt="View from inside a dark subway car, through its open doors, into a yellow Backrooms corridor"><h2>Backrooms: Betrayal</h2></div>
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <p class="lede">A four-player co-op horror game where the train home can leave without you, and your crew gets paid more if it does.</p>
+        <p class="state">In development, solo. Steam Early Access planned for March 2027.</p>
+        <div class="links"><a href="https://store.steampowered.com/app/2270670">Wishlist on Steam</a><a href="https://ordocaelum.github.io/BackroomsBetrayal_GDD/">Read the design document</a></div>
+      </div>
+      <div class="prose">
+        <h3>What I designed</h3>
+        <p>The whole economy: a gear shop, a bank saved between runs, contracts that ask for more as your rank rises, and loot that gets rarer the farther you go from the train. Whatever you carry is lost if you are left behind.</p>
+        <p>There is no accusation button. Suspicion comes from the numbers.</p>
+        <h3>What I built</h3>
+        <p>The game itself, alone, in Unreal Engine 5, with hand-written C++ replication for player state, interaction and the environment.</p>
+      </div>
+    </div>
+    <section class="split" aria-labelledby="split-h">
+      <h3 id="split-h">Leave someone on the platform</h3>
+      <p>The crew's pot is split between whoever is aboard when the train leaves. Pick a player to leave behind.</p>
+      <div class="car" id="car"></div>
+      <output id="split-out"></output>
+      <p>The pot here is a $1,200 example. The split and the $50 fee for calling the train are the game's rules.</p>
+    </section>
+    <div class="strip">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2270670/1ad72dad5fbad3e10f883953b08f8c71c63d0edd/ss_1ad72dad5fbad3e10f883953b08f8c71c63d0edd.1920x1080.jpg" alt="Player filming a teammate in a yellow hazmat suit with a camcorder">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2270670/ba28fb757e1465a34be806fc112cf76516f60cc7/ss_ba28fb757e1465a34be806fc112cf76516f60cc7.1920x1080.jpg" alt="Two players walking down a bright white corridor">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2270670/ad66f3df89ef35a96496bff98691cc9efadbd29b/ss_ad66f3df89ef35a96496bff98691cc9efadbd29b.1920x1080.jpg" alt="Looking up through stacked yellow floors with openings between them">
+    </div>
+  </div>
+</article>
+
+<article class="proj" id="vanguard">
+  <div class="wrap">
+    <h2>Vanguard</h2>
+    <div class="two">
+      <div>
+        <p class="lede">A multiplayer war game that runs in the browser and never stops. Log off, and your forces follow the orders you left them.</p>
+        <p class="state">Free open beta. Designed and built solo. TheaterForge, 2026.</p>
+        <div class="links"><a href="https://play.theaterforgevanguard.com/">Play the 15-minute demo</a><a href="https://play.theaterforgevanguard.com/about/">About the game</a></div>
+      </div>
+      <div class="prose">
+        <h3>What I designed</h3>
+        <p>Land, sea, air and space on one map. Supply lines you can cut, warships that run out of missiles, and a fog of war where you only see what your sensors see.</p>
+        <p>The other commanders are players. The nations between them are run by the server, and they hold grudges.</p>
+        <h3>How it runs</h3>
+        <p>The server decides every fight by the same rules for everyone. There is nothing to install.</p>
+      </div>
+    </div>
+    <video class="reel" controls preload="none" playsinline poster="media/vg-battle.jpg" src="media/vanguard-trailer.mp4" aria-label="Vanguard open beta trailer, 24 seconds"></video>
+    <section class="match" aria-labelledby="match-h">
+      <div>
+        <h3 id="match-h">Rifles used to kill tanks</h3>
+        <p>Armor only reduced damage, so every weapon hurt everything. A rifle squad could bring down a tank in about 17 hits.</p>
+        <p>I replaced that with a table: every weapon class against every kind of target. If a weapon can't hurt something, the unit won't waste fire on it or give away its position.</p>
+      </div>
+      <div>
+        <div class="arms" id="arms" role="group" aria-label="Choose a weapon"></div>
+        <ul class="targets" id="targets" aria-live="polite"></ul>
+      </div>
+    </section>
+  </div>
+</article>
+
+<article class="proj" id="voidgate">
+  <div class="gate"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/971530/ss_b61fa0e1528c2934eb793782e6d1b9f1a55807b1.1920x1080.jpg" alt="A cloaked figure standing before a glowing violet portal"></div>
+  <div class="wrap">
+    <h2>VoidGate</h2>
+    <p class="lede">A third-person dungeon-crawling action RPG with random dungeons and permanent death.</p>
+    <p class="state">Released on Steam in Early Access, 2022.<br>Built by a two-person team. I was Lead Engineer and co-producer at Version 5 Games.</p>
+    <div class="links"><a href="https://store.steampowered.com/app/971530">See it on Steam</a></div>
+    <div class="vault">
+      <div>
+        <h3>Loot that grows with you</h3>
+        <p>I originated the loot, gear and progression design. It became 206 items across five rarity tiers, with separate drop tables for shops, three grades of chest, and basic, elite and boss enemies.</p>
+        <p>Gold gives a find its value. Spend it at the shop, or pay to identify an unknown item and hope.</p>
+        <p>I took the game from first prototype through release and post-launch balancing.</p>
+      </div>
+      <div class="roller">
+        <label for="lvl">Level <span id="lvl-out">5</span></label>
+        <input id="lvl" type="range" min="1" max="20" value="5">
+        <div class="odds" id="odds" aria-hidden="true"></div>
+        <ul class="key" id="key"></ul>
+        <button class="chest" id="chest" type="button">Open a chest</button>
+        <ul class="drops" id="drops" aria-live="polite" aria-label="Last six drops"></ul>
+        <p>This uses the level-scaled rarity formula from the game's own code.</p>
+      </div>
+    </div>
+    <div class="halls">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/971530/ss_0549fd24ef3d2bf80e3bc6f68ea4ba66ec7bb9a2.1920x1080.jpg" alt="Purple-cloaked character looking out at the void from the hub">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/971530/ss_bc21f94d764047897d770e073ff9c00255c06fda.1920x1080.jpg" alt="Ruined castle under a red sky">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/971530/ss_570fc22dcabb3b7d33ce167eed54da1e4c3d346d.1920x1080.jpg" alt="Fighting a group of enemies in a torchlit dungeon">
+      <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/971530/ss_c208e53dcb36d078c9d15d7eb9055cac11dfa995.1920x1080.jpg" alt="Standing in a stone chamber lit by one torch">
+    </div>
+  </div>
+</article>
+
+<article class="proj" id="revenant">
+  <div class="wrap">
+    <h2>Revenant Sleuth</h2>
+    <div class="two">
+      <div>
+        <p class="lede">A noir detective game adapted from a novel I have been writing since college. Investigate first, shoot second.</p>
+        <p class="state">In development in Unreal Engine 5, solo. Chapter 1 is playable from start to finish.</p>
+        <div class="links"><a href="../revenant-sleuth/">Read the design document</a></div>
+      </div>
+      <div class="prose">
+        <h3>The design problem</h3>
+        <p>The story is linear, so the player can't change where it goes. How do you make them feel like the detective anyway?</p>
+        <p>My answer is the case file. It asks what you noticed, and whether you put it together. A wrong answer never stops the story. It changes what Detective Kane says about it.</p>
+      </div>
+    </div>
+    <figure class="still"><img loading="lazy" src="media/rs-title.jpg" alt="Title screen: Detective Kane in hat and red tie, sitting at a lamp-lit desk in a dark blue office"></figure>
+    <div class="board" id="board">
+      <section class="card"><h3>Collect</h3><p>Seven kinds of evidence. Some comes up in conversation. Some only turns up if you go looking.</p></section>
+      <section class="card"><h3>Write it down</h3><p>While someone talks, you choose which lines go in the notebook. Nothing tells you which ones matter.</p></section>
+      <section class="card"><h3>Connect</h3><p>Pin cards to the board. Run red string between them. Drag one onto a question to answer it.</p></section>
+      <section class="card"><h3>Close the case</h3><p>Nothing is judged until the chapter ends. Right and wrong both move the story on.</p></section>
+      <section class="card"><h3>Hear about it</h3><p>Kane's words change with your answers, and the game remembers which ones you got right.</p></section>
+      <svg aria-hidden="true"><path id="string"/></svg>
+    </div>
+    <div class="scenes">
+      <figure><img loading="lazy" src="media/rs-club.jpg" alt="Top-down view of the Velvet Abyss nightclub, lit pink and violet, with people on the dance floor"><figcaption>The Velvet Abyss</figcaption></figure>
+      <figure><img loading="lazy" src="media/rs-office.jpg" alt="Top-down view of Kane's dark office with one lamp and a fire"><figcaption>Kane's office, where the case file lives</figcaption></figure>
+      <figure><img loading="lazy" src="media/rs-photos.jpg" alt="Five pinned black and white photographs from the in-game case board"><figcaption>Photographs on the in-game board</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<article class="proj" id="simulation">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Space simulation</h2>
+    <div class="two">
+      <div>
+        <p class="lede">Nearly three years as the only developer in my department at LMI, building real-time UE5 tools for the Space Warfighting Analysis Center.</p>
+        <p class="state">Logistics Management Institute, 2023 to 2026.</p>
+      </div>
+      <div class="prose">
+        <p>I built live views of 400+ tracked objects in orbit at interactive frame rates, brought data from air, land, sea and space into one 3D picture, and was formally designated the company's Unreal Engine subject matter expert.</p>
+        <p>The renders belong to LMI, so I can't show them. The orbits on this page are only an illustration.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="proj" id="fab">
+  <div class="wrap">
+    <h2>13 products other developers build with</h2>
+    <p class="lede">I made all of them myself and sell them on FAB, Epic's marketplace. 300+ units so far, and Epic featured OnlyLeaves.</p>
+    <div class="links"><a href="https://www.fab.com/sellers/Led%20the%20game%20dev">Visit my FAB store</a></div>
+    <div class="packs">
+      <figure><img loading="lazy" src="media/fab-characters.jpg" alt="Six low-poly dungeon characters running: goblin, zombie, brute, villager, skeleton and gaunt"><figcaption>PSX: Dungeon Characters</figcaption></figure>
+      <figure><img loading="lazy" src="media/fab-vfx.jpg" alt="A pixel-art ring of ice crystals bursting from a stone floor"><figcaption>PSX: Combat VFX</figcaption></figure>
+      <figure><img loading="lazy" src="media/fab-weapons.jpg" alt="Stone hall with low-poly medieval weapons mounted on red walls"><figcaption>PSX: Dungeon Weapons</figcaption></figure>
+      <figure><img loading="lazy" src="media/fab-ui.jpg" alt="Pixel-art game HUD with health bars, a boss bar and nine skill slots"><figcaption>PSX: Dungeon UI</figcaption></figure>
+    </div>
+    <table class="cat"><tbody>
+      <tr><td><a href="https://www.fab.com/listings/dc16b38b-da4d-4e49-99d0-d9711ba119bd">DungeonCraft Pro</a></td><td>Dungeon generator plugin</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/c2cdf0e7-84b5-4308-a8e3-a284249e389a">THE G.O.A.T. Ragdoll Plugin</a></td><td>Hit reaction plugin</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/0f50ee06-c1e0-4695-a886-b0251e996f01">OnlyLeaves</a></td><td>VFX pack, featured by Epic</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/bf70fdda-678f-46c9-9b8d-f8c50639f60d">OnlyDirt v3</a></td><td>VFX pack</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/52e3a219-ff81-4b24-ad50-a7d37f27473f">OnlySnow</a></td><td>VFX pack</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/9a6d287e-7018-4fbd-b072-fd94bc637fe9">Only Electric</a></td><td>VFX pack</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/d0425dad-c901-4697-9cf3-0d86b8c05f6a">PSX: Combat VFX</a></td><td>25 pixel-art effects</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/82e31228-d83d-499f-b9c2-38d2a64b56bf">PSX: Dungeon Weapons</a></td><td>27 weapons and shields</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/5a4dacda-24e9-4f34-accb-0f33e45200cd">PSX: Dungeon UI</a></td><td>Nine game screens</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/ae0d3067-7548-4974-81d3-9419267142a6">PSX: Dungeon Characters</a></td><td>16 characters</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/dae3ede5-4799-4a4b-bfa8-6ca9b7b97ecf">PSX: Graveyard &amp; Dungeon</a></td><td>Environment pack</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/23b1cfe1-0d29-4da5-b677-235570e6a70c">PSX: Neon City</a></td><td>Environment pack</td></tr>
+      <tr><td><a href="https://www.fab.com/listings/22b8c7f0-190a-4cfe-9d80-1d0ab821ddda">PSX: Beasts Pack</a></td><td>Creature pack</td></tr>
+    </tbody></table>
+  </div>
+</article>
+
+<section class="proj" id="more">
+  <div class="wrap">
+    <h2>Two experiments outside games</h2>
+    <div class="two">
+      <div class="prose"><h3>Warehouse robot</h3><p>A reinforcement learning agent that teaches itself to find a package and deliver it, with training rewards you can watch in the browser.</p><div class="links"><a href="https://ordocaelum.github.io/warehouse-rl-demo">Run the demo</a></div></div>
+      <div class="prose"><h3>AgentSentinel</h3><p>A live platform for monitoring AI agents. I built it end to end, from infrastructure to interface.</p><div class="links"><a href="https://agentsentinel.net/">Visit the site</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact"><div class="wrap">
+  <h2>Let's build something good.</h2>
+  <p class="lede">I'm in West Jordan, Utah. Open to remote work, or hybrid around Salt Lake City.</p>
+  <div class="links"><a href="mailto:Leland.thegamedeveloper@gmail.com">Email me</a><a href="https://www.linkedin.com/in/led-thegamedev">LinkedIn</a><a href="../">Resume</a></div>
+</div></footer>
+<script src="portfolio.js"></script>
+</body>
+</html>
